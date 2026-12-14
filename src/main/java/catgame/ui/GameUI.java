@@ -152,7 +152,7 @@ public class GameUI {
             Draw.icon(gc, toastIconId(t.icon), x + 20, y - 9, 16, Palette.PINK_DARK_JFX);
             gc.setFill(Color.rgb(0x5B, 0x46, 0x57, alpha / 255.0));
             gc.fillText(text, x + 36, y - 4);
-            y -= 36;
+            y = Math.max(80, y - 36);
         }
     }
 
@@ -668,7 +668,7 @@ public class GameUI {
         }
         gc.setFont(Font.font("System", FontWeight.NORMAL, 12));
         gc.setFill(Palette.TEXT_SOFT_JFX);
-        gc.fillText("x1 — сутки за 24 мин · x2 — за 12 · x5 — за 5. Ускоряются часы, погода и потребности кота.",
+        gc.fillText("x1 — сутки за 24 мин · x2 — за 12 · x5 — за 5. ",
                 px + 24, py + 92);
 
         addToggle(gc, px + 24, py + 112, "Звук", gs.settings.sound, (Boolean v) -> { gs.settings.sound = v; catgame.sound.SoundManager.setEnabled(v); });
@@ -687,8 +687,10 @@ public class GameUI {
         gc.setFont(Font.font("System", FontWeight.BOLD, 14));
         gc.setFill(Palette.TEXT_JFX);
         gc.fillText(label, x, y + 20);
-        var b = new UiWidgets.Button(value ? "ВКЛ" : "ВЫКЛ", x + 260, y, 70, 28, () -> toggle.accept(!value));
-        b.toggleSelected = value;
+        UiWidgets.Button b = new UiWidgets.Button(value ? "ВКЛ" : "ВЫКЛ", x + 260, y, 70, 28, () -> {
+            boolean newValue = !value;
+            toggle.accept(newValue);
+        });
         panelButtons.add(b);
         UiWidgets.drawButton(gc, b);
     }
